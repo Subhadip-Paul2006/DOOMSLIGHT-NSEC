@@ -12,6 +12,27 @@
 
 ---
 
+## Table of Contents
+
+- [1. Executive Overview & Problem Statement](#1-executive-overview--problem-statement)
+- [2. Goals & Non-Goals](#2-goals--non-goals)
+- [3. High-Level Platform Architecture](#3-high-level-platform-architecture)
+- [4. Subsystem Breakdown & Deepened Audio Forensics (AURAS)](#4-subsystem-breakdown--deepened-audio-forensics-auras)
+- [5. Implementation Status](#5-implementation-status)
+- [6. Technology Stack (Actual vs. Planned)](#6-technology-stack-actual-vs-planned)
+- [7. Installation & Setup](#7-installation--setup)
+- [8. Development & Verification Workflow](#8-development--verification-workflow)
+- [9. Evidentiary Integrity & Security Invariants](#9-evidentiary-integrity--security-invariants)
+- [10. Development Roadmap & Project Phases](#10-development-roadmap--project-phases)
+- [11. Canonical Documentation Index](#11-canonical-documentation-index)
+- [12. Document & Medical-Report Analysis (PROPOSED)](#12-document--medical-report-analysis-proposed)
+- [13. Evidence Relationship Graph (PROPOSED)](#13-evidence-relationship-graph-proposed)
+- [14. Guarded Investigator Evidence Assistant (PROPOSED)](#14-guarded-investigator-evidence-assistant-proposed)
+- [15. MVP Demonstration Workflow](#15-mvp-demonstration-workflow)
+- [16. Privacy, Security & Legal Boundaries](#16-privacy-security--legal-boundaries)
+- [17. Implementation Status Summary](#17-implementation-status-summary)
+- [18. PS-04 Multimodal Misinformation & Deepfake Detection Extension (Wave 4 — Ranks 22–24)](#18-ps-04-multimodal-misinformation--deepfake-detection-extension-wave-4--ranks-2224)
+
 ## 1. Executive Overview & Problem Statement
 
 In contemporary cyber-crime investigations, extortion cases, surveillance reviews, and court proceedings, digital artifacts—such as digital photographs, voice recordings, video files, and CCTV footage—serve as primary evidence. However, modern editing software and generative AI technologies (deepfakes, voice cloning, diffusion models) enable malicious actors to manipulate or synthesize evidence with high realism.
