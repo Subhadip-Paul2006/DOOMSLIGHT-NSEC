@@ -4,8 +4,8 @@
 **Hackathon:** Bihar Government Cyber Hackathon 2026 (C-DAC Patna, CCSU, Bihar Police)
 **Track:** Digital Forensics
 **Problem Statement:** PS-05 — Digital Evidence Authenticity and Integrity Verification Platform
-**Document Version:** 1.1.0
-**Status:** Canonical Implementation Roadmap & Engineering Playbook
+**Document Version:** 1.2.0
+**Status:** Documentation ready · implementation not started
 
 ---
 
@@ -178,34 +178,22 @@ flowchart TD
 ## 2. Master Implementation Status Inventory
 
 > [!IMPORTANT]
-> ### Master Implementation Progress Summary (%)
+> **Project baseline:** The requirements, architecture, phase playbooks, and research references are the current documentation baseline. No application code has been written. No runtime tests, model training, benchmarks, deployment, or release validation have been run for this repository.
 >
-> | # | Workstream / Subsystem | Track Code | Total Phases / Milestones | Completed & Verified | In Progress / Planned | % Completed | Implemented Deliverables & Evidence |
-> | :-: | :--- | :--- | :-: | :-: | :-: | :---: | :--- |
-> | 1 | **Platform Orchestration Milestones** | `M-PS05-1 .. M-PS05-11` | 11 | 7 | 4 | **63.64%** | `M-PS05-1` to `M-PS05-7` in `ps05.core`, `ps05.infra`, `ps05.shared` |
-> | 2 | **Platform Foundation & Core Delivery** | `Phase 0, 1, 7, 8, 9, 10` | 6 | 2 | 4 | **33.33%** | Phase 0 & Phase 1 verified; Phases 7–10 planned |
-> | - | *(Subtotal Platform Core + Orchestration)* | `Phases 0,1,7..10 + M-1..11` | *17* | *9* | *8* | ***52.94%*** | *Combined core platform layer* |
-> | 3 | **AURAS Audio Forensics Subsystem** | `AURAS-A0 .. AURAS-A10` | 11 | 0 | 11 | **0.00%** | Downstream of core platform foundation (Section 3) |
-> | 4 | **AURAS-AESL Audio Edit & Splice** | `AURAS-AESL-00 .. AESL-10` | 11 | 0 | 11 | **0.00%** | Planned in Section 17 |
-> | 5 | **VISTA Video Forensics Subsystem** | `VISTA-A0 .. VISTA-A13` | 14 | 0 | 14 | **0.00%** | Downstream of core platform foundation (Section 4) |
-> | 6 | **VISTA-CFI CCTV Frame Integrity** | `VISTA-CFI-00 .. CFI-09` | 10 | 0 | 10 | **0.00%** | Planned in Section 4.B |
-> | 7 | **AIF Image Forensics Subsystem** | `AIF-A0 .. AIF-A15` | 16 | 0 | 16 | **0.00%** | Downstream of core platform foundation (Section 5) |
-> | 8 | **AIF-IML Manipulation Localisation** | `AIF-IML-00 .. IML-10` | 11 | 1 | 10 | **9.09%** | `AIF-IML-00` verified (`IMPLEMENTED_AND_VERIFIED`) |
-> | 9 | **AIF-GEO Geospatial Forensics** | `AIF-GEO-00 .. GEO-10` | 11 | 0 | 11 | **0.00%** | Planned in Section 6 |
-> | 10 | **ONTF Network Traffic Forensics** | `ONTF-A0 .. ONTF-A13` | 14 | 0 | 14 | **0.00%** | `ontf.py` schema adapter in place; deep analysis planned |
-> | 11 | **CDVF Cross-Modal Deepfake Validation** | `CDVF-A0 .. CDVF-A11` | 12 | 1 | 11 | **8.33%** | `CDVF-A0` verified (`IMPLEMENTED_AND_VERIFIED`) |
-> | 12 | **CMMS Cross-Media Metadata Service** | `CMMS-A0 .. CMMS-A9` | 10 | 0 | 10 | **0.00%** | `cmms.py` schema adapter in place; deep extractors planned |
-> | 13 | **CSTV Cross-Source Timestamp Verif.** | `CSTV-A0 .. CSTV-A10` | 11 | 0 | 11 | **0.00%** | Planned in Section 15 |
-> | 14 | **CEIPL-EIV Evidence Integrity Verif.** | `CEIPL-EIV-00 .. EIV-10` | 11 | 0 | 11 | **0.00%** | Cryptographic core landed in Phase 1; full EIV track planned |
-> | 15 | **CCHDF Cross-Channel Concealment** | `CCHDF-A0 .. CCHDF-A8` | 9 | 0 | 9 | **0.00%** | `triage.py` & `cchdf.py` adapters in place |
-> | 16 | **UFREDF Statutory Legal Reporting** | `UFREDF-A0 .. UFREDF-A10` | 11 | 0 | 11 | **0.00%** | Planned in Section 23 |
-> | 17 | **UFD Unified Forensic Dashboard** | `UFD-A0 .. UFD-A11` | 12 | 0 | 12 | **0.00%** | Planned in Section 21 |
-> | **TOTAL** | **All 17 Unique Master Tracks** | **ALL** | **195** | **11** | **184** | **5.64%** | **Grand Platform Implementation Completion** |
+> | Area | Current status |
+> | :--- | :--- |
+> | Requirements, architecture, and roadmap documents | **Documentation ready** |
+> | Application implementation, all platform phases and subsystem milestones | **Not started** |
+> | Runtime validation, model training, benchmarks, and deployments | **Not run** |
+>
+> **How to read the playbooks below:** Each phase describes proposed work. Source paths, test names, checkpoint values, dependencies, and exit criteria are targets for future implementation, not files, test results, or capabilities that exist today. A prerequisite described as completed is a condition for starting that phase, not a report of current progress. Documentation readiness does not satisfy an implementation or verification gate.
+>
+> **Next step:** Start Phase 0 implementation scaffolding. Mark a later phase verified only after its code and reproducible test evidence are linked.
 
-| Phase ID | Phase Name | Subsystem / Workstream | Status | Prerequisite Gates | Primary Deliverables |
+| Phase ID | Phase Name | Subsystem / Workstream | Status | Prerequisite Gates | Planned Deliverables |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Phase 0** | Architecture Baseline & Repo Standards | All Subsystems / Docs | `IMPLEMENTED_AND_VERIFIED` | None | PRD, TRD, PHASES, AI_INSTRUCTIONS, pyproject.toml |
-| **Phase 1** | Shared Core, CEIPL Crypto & WORM Foundation | Shared Core / Platform | `IMPLEMENTED_AND_VERIFIED` | Phase 0 Gate | Dual-hasher (SHA-256/SHA3-512), WORM vault, Merkle tree root, append-only custody ledger, Celery base |
+| **Phase 0** | Architecture Baseline & Repo Standards | All Subsystems / Docs | `PLANNED` | None | PRD, TRD, PHASES, and AI_INSTRUCTIONS are present; repository scaffold and tooling are planned |
+| **Phase 1** | Shared Core, CEIPL Crypto & WORM Foundation | Shared Core / Platform | `PLANNED` | Phase 0 Gate | Dual-hasher (SHA-256/SHA3-512), WORM vault, Merkle tree root, append-only custody ledger, Celery base |
 | **AURAS-A0**| Audio Evidence Contracts & Ingestion | Shared Core / AURAS | `PLANNED` | Phase 0 Gate | Dual-hasher, WORM vault, artifact manifests, decoder |
 | **AURAS-A1**| ARE Baseline: Signal & Spectral Profiling | ARE Engine | `PLANNED` | AURAS-A0 Gate | RMS/clipping metrics, STFT, Welch PSD, spectral flux |
 | **AURAS-A2**| ARE Advanced: Splicing, Noise & ENF | ARE Engine | `PLANNED` | AURAS-A1 Gate | PELT splice detector, noise floor tracker, FAISS, ENF |
@@ -217,7 +205,7 @@ flowchart TD
 | **AURAS-A8**| ADDE Ensemble, Calibration & OOD | ADDE Engine | `PLANNED` | AURAS-A7 Gate | Platt scaling, late-fusion ensemble, Mahalanobis OOD |
 | **AURAS-A9**| Audio Orchestration & Reviewer Workflow | Reporting / AURAS | `PLANNED` | A2, A5, A8 Gates | Finding merger, timeline alignment, Archify JSON IR |
 | **AURAS-A10**| End-to-End Audio Validation & Benchmark | Validation / Benchmarks | `PLANNED` | AURAS-A9 Gate | ASVspoof/synthetic benchmark report, test corpus |
-| **VISTA-A0**| Video Architecture Baseline & Standards | VISTA Core / Shared | `IMPLEMENTED_AND_VERIFIED` | Phase 0 Gate | `ps05/engines/vista/common/` (exceptions, base engine, safe_demux, ring buffer) + 7 sub-package scaffolds |
+| **VISTA-A0**| Video Architecture Baseline & Standards | VISTA Core / Shared | `PLANNED` | Phase 0 Gate | `ps05/engines/vista/common/` (exceptions, base engine, safe_demux, ring buffer) + 7 sub-package scaffolds |
 | **VISTA-A1**| Video Contracts & CEIPL Provenance | CEIPL / VISTA Core | `PLANNED` | VISTA-A0 Gate | Pre-decode dual-hasher, WORM vault, RFC 8785 manifests, Ed25519 signer |
 | **VISTA-A2**| Demuxing, Container & PTS Cadence | VRE Baseline | `PLANNED` | VISTA-A1 Gate | Container atom parser, PTS/DTS cadence analyzer, VFR detector |
 | **VISTA-A3**| Advanced VRE: Macroblock QP & Splicing | VRE Advanced | `PLANNED` | VISTA-A2 Gate | Macroblock QP parser, PySceneDetect transitions, ExifTool, RIFE flow |
@@ -268,7 +256,7 @@ flowchart TD
 | **AIF-GEO-08** | Cross-Evidence Spatio-Temporal Graph | AIF-GEO Graph | `PLANNED` | AIF-GEO-03, 04, 07 | C2PA verifier, DBSCAN clusterer, conflict graph, PostGIS spatial search |
 | **AIF-GEO-09** | Investigator Workbench & Legal Reports | AIF-GEO Reporting | `PLANNED` | AIF-GEO-08 Gate | FastAPI endpoints, Archify JSON IR adapter, Sec 65B/63 BSA PDF compiler |
 | **AIF-GEO-10** | Benchmarking, Privacy Audit & Release | Validation / Release | `PLANNED` | AIF-GEO-09 Gate | Full regression suite, air-gap packet audit, 5-run determinism benchmark |
-| **AIF-IML-00** | Repository Audit, Localisation Contracts & Baseline | Shared AIF IMLF | `IMPLEMENTED_AND_VERIFIED` | Phase 0 Gate | Capability audit, canonical taxonomy, Pydantic v2 contracts, coordinate rules |
+| **AIF-IML-00** | Repository Audit, Localisation Contracts & Baseline | Shared AIF IMLF | `PLANNED` | Phase 0 Gate | Capability audit, canonical taxonomy, Pydantic v2 contracts, coordinate rules |
 | **AIF-IML-01** | Classical Copy-Move Forgery Localisation Engine | IRE / CMFD | `PLANNED` | AIF-IML-00 Gate | SIFT/RootSIFT, RANSAC homography H, block-DCT sort, texture false-alarm filter |
 | **AIF-IML-02** | Image Splicing, Noise Residual & Sensor Inconsistency | IRE Splicing | `PLANNED` | AIF-IML-00 Gate | 2D wavelet noise residual R=I-D(I), block variance, boundary seams, PRNU PCE |
 | **AIF-IML-03** | Deep-Learning Localisation Baselines (TruFor & CAT-Net) | AIM Deep Models | `PLANNED` | AIF-IML-00 Gate | TruFor RGB+noiseprint pipeline, CAT-Net v2 DCT stream, SHA-256 weight verifier |
@@ -293,7 +281,7 @@ flowchart TD
 | **ONTF-A11**| Forensic Investigation Workbench & Graph UI | UI / Presentation | `PLANNED` | ONTF-A4, A6, A10 | Timeline scrubber, force-directed graph UI, target card, flow inspection table |
 | **ONTF-A12**| Section 63 BSA Forensic Dossier | Reporting / ONTF | `PLANNED` | ONTF-A10, A11 Gates| 11-part structured PDF dossier, Ed25519 signature, TSA timestamp |
 | **ONTF-A13**| End-to-End Network Validation & Benchmark | Validation / Release | `PLANNED` | ONTF-A12 Gate | Regression suite, immutability check, 5-run determinism, air-gap audit |
-| **CDVF-A0** | Repository Audit, Model Reconciliation & Validation Baseline | Shared CDVF | `IMPLEMENTED_AND_VERIFIED` | Phase 0 Gate | Complete gap audit, model reconciliation matrix, baseline specs |
+| **CDVF-A0** | Repository Audit, Model Reconciliation & Validation Baseline | Shared CDVF | `PLANNED` | Phase 0 Gate | Complete gap audit, model reconciliation matrix, baseline specs |
 | **CDVF-A1** | Model Registry, Cryptographic Provenance & Licensing | CDVF Registry | `PLANNED` | CDVF-A0 Gate | `ModelRegistryEntry`, SHA-256 verifier, 12 revalidation triggers, WORM |
 | **CDVF-A2** | Dataset Governance, Quality Tiers & Leakage Prevention | CDVF Datasets | `PLANNED` | CDVF-A0 Gate | `DatasetCard`, 4 quality tiers, GroupKFold split engine, disjoint assertions |
 | **CDVF-A3** | Unified 19-Parameter Benchmark Runner & Statistical Harness | CDVF Benchmarks | `PLANNED` | CDVF-A1, A2 Gates | 19-parameter runner, grouped bootstrap (1,000 iterations), 95% CIs |
@@ -338,7 +326,7 @@ flowchart TD
 | **CCHDF-A7** | Semantic, Nomenclator & Linguistic Obfuscation Engine | Semantic Adapter | `PLANNED` | CCHDF-A0 Gate | Historical cipher & narcotics codebook matcher, Sentence-BERT contextual semantic dissonance, masked LM alternative perplexity scoring |
 | **CCHDF-A8** | Physical Side-Channel & Emissions Analysis (PSEA Specialist) | PSEA Specialist | `PLANNED` | CCHDF-A0 Gate | Laboratory measurement provenance validator, SDR I/Q spectrogram demodulation, Van Eck phreaking / TEMPEST reconstruction, thermal profile analysis |
 | **Phase 7** | Platform Cross-Engine Reporting | Core Reporting | `PLANNED` | A10, VA13, IA15, NA13, GA10, CDVF-A11, CEIPL-EIV-10, CCHDF-A8 Gates| Section 65B IEA / Section 63 BSA unified multi-modal certificate |
-| **M-PS05-1 … M-PS05-7** | Platform Orchestration, Reliability & Observability Milestones | Platform Orchestration / Shared Core | `IMPLEMENTED_AND_VERIFIED` | Phase 1 Gate | Workflow DAG, state machines, outbox/inbox durability, worker leases, resource admission, cross-store consistency, streaming contracts, engine execution matrix, observability (Section 9.1) |
+| **M-PS05-1 … M-PS05-7** | Platform Orchestration, Reliability & Observability Milestones | Platform Orchestration / Shared Core | `PLANNED` | Phase 1 Gate | Workflow DAG, state machines, outbox/inbox durability, worker leases, resource admission, cross-store consistency, streaming contracts, engine execution matrix, observability (Section 9.1) |
 | **M-PS05-8 … M-PS05-11** | Failure-Isolation & Tiered Security Milestones | Platform Reliability / Security | `NOT_STARTED` | M-PS05-7 Gate | Failure-isolation matrix, P0/P1/P2 security controls (Section 9.1) |
 | **UFREDF-A0** | Reporting Architecture & Legal Standards Discovery | UFREDF / Core | `PLANNED` | Phase 0 Gate | Section 65B/63 BSA legal checklist, Archify IR integration map |
 | **UFREDF-A1** | Canonical JSON IR Schema & RFC 8785 Serializer | UFREDF / Core | `PLANNED` | UFREDF-A0 Gate | RFC 8785 JCS canonical serializer, Pydantic v2 schemas |
@@ -3236,7 +3224,7 @@ The **Image Manipulation Localisation Framework (IMLF)** establishes an empirica
 ### Phase AIF-IML-00: Repository Audit, Localisation Contracts & Baseline Gap Matrix
 
 **1. Phase ID & Title:** `AIF-IML-00: Repository Audit, Localisation Contracts & Baseline Gap Matrix`
-**2. Current Status:** `IMPLEMENTED_AND_VERIFIED`
+**2. Current Status:** `PLANNED`
 **3. Purpose:** Execute comprehensive audit across existing AIF engines (IRE, AIM, IVE, FPA) to map spatial localization capabilities and identify technical gaps. Define the canonical image manipulation taxonomy, the canonical top-left coordinate system, and standard Pydantic v2 data contracts (`IMLRegionCandidate`, `IMLMaskMetadata`, `IMLLocalizationResult`, `IMLCoordinateTransform`). Enforce the fundamental design invariant: image-level detection and pixel-level localization are separate, independently benchmarked tasks.
 **4. Topics & Subtopics:**
 - Repository State & Engine Capability Mapping: Auditing IRE (CMFD, ELA, noise), AIM (TruFor, inpainting), IVE (segmentation), and FPA (RetinaFace landmarks).
@@ -3279,15 +3267,15 @@ Pure architectural specification phase; zero sensitive biometric or case exhibit
 - Coordinate invariants documented and verified via test assertions.
 **13. Definition of Done:**
 All four canonical architecture documents updated, cross-referenced, verified, and locked.
-**14. Explicit Status:** `IMPLEMENTED_AND_VERIFIED`
+**14. Explicit Status:** `PLANNED`
 **15. Checkpoint Table:**
 
 | Checkpoint ID | Verification item | Expected evidence | Status | Notes/blockers |
 | :--- | :--- | :--- | :--- | :--- |
-| **AIF-IML-CP-00-01** | Engine Spatial Capability Audit & Gap Matrix | Documented matrix separating genuine spatial mask outputs from scalar classification scores | `IMPLEMENTED_AND_VERIFIED` | Completed in master architecture task |
-| **AIF-IML-CP-00-02** | Pydantic v2 Data Contracts Validation | `IMLRegionCandidate` and `IMLLocalizationResult` pass bidirectional JSON serialization tests | `IMPLEMENTED_AND_VERIFIED` | Locked in TRD §12.4 |
-| **AIF-IML-CP-00-03** | Canonical Spatial Coordinate Invariant | Half-open interval $[y_{\min}, x_{\min}, y_{\max}, x_{\max})$ and top-left $(0, 0)$ origin locked in TRD/PRD | `IMPLEMENTED_AND_VERIFIED` | Locked in TRD §10.11.9 |
-| **AIF-IML-CP-00-04** | Zero-Mask-Fabrication Architectural Rule | Explicit invariant prohibiting synthetic heatmaps from scalar whole-image scores locked | `IMPLEMENTED_AND_VERIFIED` | Locked in PRD §14.2 |
+| **AIF-IML-CP-00-01** | Engine Spatial Capability Audit & Gap Matrix | Documented matrix separating genuine spatial mask outputs from scalar classification scores | `PLANNED` | Design documented; runtime validation pending |
+| **AIF-IML-CP-00-02** | Pydantic v2 Data Contracts Validation | `IMLRegionCandidate` and `IMLLocalizationResult` pass bidirectional JSON serialization tests | `PLANNED` | Design documented; runtime validation pending |
+| **AIF-IML-CP-00-03** | Canonical Spatial Coordinate Invariant | Half-open interval $[y_{\min}, x_{\min}, y_{\max}, x_{\max})$ and top-left $(0, 0)$ origin locked in TRD/PRD | `PLANNED` | Design documented; runtime validation pending |
+| **AIF-IML-CP-00-04** | Zero-Mask-Fabrication Architectural Rule | Explicit invariant prohibiting synthetic heatmaps from scalar whole-image scores locked | `PLANNED` | Design documented; runtime validation pending |
 
 ---
 
@@ -5098,7 +5086,7 @@ flowchart TD
 
 ### Phase CDVF-A0: Repository Discovery and Validation Architecture Baseline
 - **Objective:** Audit existing detector implementations across AIF, AURAS, and VISTA; reconcile duplicate model definitions and establish shared service boundaries.
-- **Prerequisites:** Phase 0 Gate (`IMPLEMENTED_AND_VERIFIED`).
+- **Prerequisites:** Phase 0 Gate (`PLANNED`).
 - **Scope:** Complete inventory of image, audio, and video checkpoints; mapping of input/output contracts and dependencies with CEIPL, CMMS, CSTV, and UFREDF.
 - **Detailed Tasks:**
   1. Inspect existing checkpoint files in `models/` across all subsystems; compute baseline SHA-256 digests.
@@ -5113,7 +5101,7 @@ flowchart TD
 - **Acceptance Criteria:** 100% of existing detection models inventoried with verified SHA-256 hashes and clear ownership boundaries.
 - **Exit Criteria:** Zero unresolved architectural collisions; formal sign-off from subsystem leads.
 - **Risks:** Unclear ownership of multimodal synchronization scripts (resolved by assigning lip-sync to VISTA and voice spoofing to AURAS).
-- **Current Status:** `IMPLEMENTED_AND_VERIFIED`
+- **Current Status:** `PLANNED`
 
 ---
 
@@ -5406,7 +5394,7 @@ flowchart TD
 ### Phase CMMS-A0: Repository Discovery, Architecture Baseline & Integration Map
 
 - **Purpose:** Audit existing metadata parsing logic across AIF, AURAS, VISTA, and ONTF to eliminate redundant implementations; formalize service integration boundaries with CEIPL and UFREDF.
-- **Prerequisites:** Phase 0 Gate (`IMPLEMENTED_AND_VERIFIED`).
+- **Prerequisites:** Phase 0 Gate (`PLANNED`).
 - **Scope:** Complete codebase audit of image, audio, video, and network metadata handling; definition of shared service contracts.
 - **Detailed Tasks:**
   1. Audit existing `exiftool`, `pyexiftool`, `ffprobe`, `scapy`, and `tshark` usages across repository source files.
@@ -5667,48 +5655,48 @@ flowchart TD
 ```
 
 #### M-PS05-1: Orchestration Core
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** Phase 1 shared core (dual-hashing, WORM vault, Celery worker base)
+- **Status:** `PLANNED` — **Prerequisite:** Phase 1 shared core (dual-hashing, WORM vault, Celery worker base)
 - **Scope:** Investigation-level workflow DAG model; investigation and task state machines (canonical state sets, legal transitions, and terminal states); task record schema (task identity, parent DAG node, engine, input/output evidence pointers, state, attempt count, timestamps, operator identity).
 - **Acceptance criteria:** DAG model and both state machines are fully specified in the TRD with all legal transitions tabled; task record schema validated as a Pydantic v2 / JSON-Schema contract; a synthetic investigation DAG executes to a terminal state through the state machine without manual DB mutation.
 - **Requirements reference:** TRD `REO-*` (exact requirement numbers pending TRD consolidation).
 - **Gates:** M-PS05-2, M-PS05-3, M-PS05-4.
 
 #### M-PS05-2: Durability
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-1
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-1
 - **Scope:** Transactional outbox/inbox between the orchestration core and worker queue; worker leases with expiry and a stale-task reaper; stage checkpoints (resumable in-engine stage boundaries); dead-letter-queue (DLQ) quarantine and operator-driven redrive workflow.
 - **Acceptance criteria:** Every queued task transition is outbox-recorded before dispatch and recoverable after a simulated worker death; reaper reclaims expired leases without duplicate execution (inbox dedup proven by a test); resuming a failed stage restarts at the last checkpoint, not the task start; DLQ entries are quarantined read-only and redrive only via a two-person operator action that is audit-logged.
 - **Requirements reference:** TRD `REO-*` (exact requirement numbers pending TRD consolidation).
 - **Gates:** M-PS05-5 (with M-PS05-4), M-PS05-8.
 
 #### M-PS05-3: Resources
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-1
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-1
 - **Scope:** Versioned workload profiles per engine class (CPU, RAM, VRAM, wall-clock, and artifact-size ceilings); worker-class pools mapped to profiles; admission control at task submission; backpressure signals from saturated pools to the DAG scheduler; GPU admission with automatic CPU fallback profiles.
 - **Acceptance criteria:** Each engine class has a versioned, registry-stored profile; a task exceeding its pool's admission limits is rejected with a defined queue/poll state rather than running unbounded; sustained load above pool capacity produces backpressure (scheduling slowdown, not OOM); a GPU-admission failure falls back to the declared CPU profile and records the fallback in the task record.
 - **Requirements reference:** TRD `RES-*` (exact requirement numbers pending TRD consolidation).
 - **Gates:** M-PS05-6, M-PS05-8.
 
 #### M-PS05-4: Consistency
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-1
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-1
 - **Scope:** PostgreSQL as the single authoritative store with schema expansion for investigations, tasks, and evidence lineage; staged object-storage workflow (staging area, verified promotion to WORM, and no in-place mutation); cross-store reconciliation job comparing database records against object-storage manifests.
 - **Acceptance criteria:** All authoritative state is queryable from PostgreSQL with object storage holding only immutable blobs; the staging→WORM promotion path is the only write path to the vault; reconciliation reports zero unexplained divergence on a seeded test corpus and flags any divergence it does find as quarantined findings, not silent errors.
 - **Requirements reference:** TRD `STG-*` (exact requirement numbers pending TRD consolidation).
 - **Gates:** M-PS05-5 (with M-PS05-2), M-PS05-8.
 
 #### M-PS05-5: Streaming Contracts
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-2 and M-PS05-4
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-2 and M-PS05-4
 - **Scope:** Chunk manifests for video, audio, network capture, and disk-image streams (chunk index, offsets, per-chunk digest, producer/engine identity); re-openable CCHDF evidence stream contract (seekable, resumable, hash-attested byte streams consumable by concealment triage without re-acquisition).
 - **Acceptance criteria:** Each of the four media types exposes a chunk manifest that an engine can consume without full-file copies; a CCHDF stream closed mid-read re-opens to the same logical offset with digests still validating; manifest schema is a shared, versioned contract referenced by the CCHDF-A0 triage scanner.
 - **Requirements reference:** TRD `STG-*` / `REO-*` (exact requirement numbers pending TRD consolidation).
 
 #### M-PS05-6: Engine Execution Matrix Completed
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-3
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-3
 - **Scope:** The engine execution matrix (engine × task-profile × resource-profile × failure-behavior) is completed for all engines: AURAS, AIF, VISTA (incl. AFB/VCI/VDF), ONTF, CMMS, CSTV, CDVF, CCHDF/PSEA, RAG/graph, UFD/UFW, and UFREDF.
 - **Acceptance criteria:** Every engine row in the matrix is filled and verified against M-PS05-3 profiles (submission, admission, checkpoint, failure, and fallback behavior each specified); no engine ships to Phase 7 aggregation without a completed matrix row; matrix is a reviewed, versioned artifact in the repo docs.
 - **Requirements reference:** TRD `REO-*` / `RES-*` (exact requirement numbers pending TRD consolidation).
 - **Gates:** M-PS05-9.
 
 #### M-PS05-7: Observability
-- **Status:** `IMPLEMENTED_AND_VERIFIED` — **Prerequisite:** M-PS05-1 (traced entities: DAG nodes, tasks, state transitions)
+- **Status:** `PLANNED` — **Prerequisite:** M-PS05-1 (traced entities: DAG nodes, tasks, state transitions)
 - **Scope:** OpenTelemetry context propagation across API, DAG scheduler, outbox/inbox, and worker boundaries; defined metric groups per milestone area (queue depth, lease expiry, DLQ size, reconciliation divergence, pool utilization, fallback count); alert definitions and SLO candidates.
 - **Acceptance criteria:** A single trace ID follows one task from submission through engine execution to result publication; all defined metric groups emit and are dashboard-visible; alerts fire on injected failures; SLO targets are explicitly labelled **candidates, benchmarked before any numbers are guaranteed** (no SLO is asserted as met by this milestone).
 - **Requirements reference:** TRD `OBS-*` (exact requirement numbers pending TRD consolidation).
@@ -8670,6 +8658,8 @@ Every Cross-Channel Concealment & Hidden-Data Forensics requirement (`CCHDF-01` 
 
 ## 27. Wave 4 / Documentation Phase Extension (Ranks 22–24 — PS-04 Multimodal Misinformation Integration)
 
+**Status:** Documentation only. The registry and architecture describe proposed capabilities; no detection pipeline or benchmarks have been implemented or verified.
+
 ### 27.1 Scope
 
 This phase documents the Wave 4 (Ranks 22–24) PS-04 extension — TextAuth-India, ClaimLock-OOC, MisinfoGraph-Verdict — as a documentation-only addition to the 24-rank registry (`docs/INDEX.md`) with additive sections in README.md (§ 18), PRD.md (§ 24), and TRD.md (§ 24). No application code is created or modified by this phase.
@@ -8700,6 +8690,6 @@ This phase documents the Wave 4 (Ranks 22–24) PS-04 extension — TextAuth-Ind
 - **Gate A:** 24 rank folders × 4 `.md` files = 96 files present on disk.
 - **Gate B:** every relative link in `docs/INDEX.md`, README.md § 11, README.md § 18, PRD.md § 24, TRD.md § 24 resolves to a real file.
 - **Gate C:** zero `TODO`, `TBD`, `...`, or incomplete-section-marker tokens in new or edited docs.
-- **Gate D:** no `.py`, `.ts`, `.js`, `pyproject.toml`, `alembic.ini`, or test file created/modified/deleted; no git commit/push/rm/PR executed.
+- **Gate D:** no `.py`, `.ts`, `.js`, `pyproject.toml`, `alembic.ini`, or test file created/modified/deleted; no implementation source changes; publishing these documentation files separately is allowed.
 
 
