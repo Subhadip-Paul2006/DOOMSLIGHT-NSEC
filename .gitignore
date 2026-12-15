@@ -25,3 +25,14 @@ Thumbs.db
 
 # Graphify output — never track
 graphify-out/
+
+# Local dotenv variants and agent-only scratch
+.env.*
+.envrc
+.envrc.*
+*.env
+*.env.*
+!.env.example
+.codex/config.local.toml
+.agents/local/
+backend/rust/target/

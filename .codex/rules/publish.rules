@@ -1,0 +1,10 @@
+prefix_rule(
+    pattern = ["git", ["push", "send-pack"]],
+    decision = "forbidden",
+    justification = "Use the owner-controlled publication path after explicit approval.",
+)
+prefix_rule(
+    pattern = ["gh", ["api", "pr", "release", "workflow", "repo", "issue"]],
+    decision = "forbidden",
+    justification = "Do not use GitHub mutation-capable CLI commands in an agent coding session.",
+)

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Prevent accidental pushes from a coding clone. Publishing is a separate task.
+printf '%s\n' 'Push blocked in this coding clone. Obtain one-operation owner approval and use the owner-controlled publishing clone.' >&2
+exit 1

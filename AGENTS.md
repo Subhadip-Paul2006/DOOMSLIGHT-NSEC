@@ -1,4 +1,18 @@
-# AGENTS.md — Subsystem & Module Ownership Specification
+# DOOMSLIGHT-NSEC: Codex project instructions
+
+## Hard boundaries
+
+1. **Ask before every GitHub push or write.** Prepare and test locally. Before publishing, show the repository, ref, exact commit SHA(s), changed files, and test results. Wait for explicit approval for that operation, then verify the remote result. Earlier approvals, retries, new commits, and changed refs are not authorization. This also covers connector/API/browser writes, PR creation, releases, and workflow dispatch. Never bypass a hook, rule, approval, or branch protection. Use the separate owner-controlled publishing path described in [Codex setup](docs/engineering/CODEX-SETUP.md); Codex coding sessions do not hold GitHub write credentials.
+2. **Do not access real environment files.** Never read, print, search, source, copy, modify, stage, or transmit any real dotenv file, any variant or backup, or the owner's environment/credential store. This applies across tools and delegated agents. Modify only the tracked sample file, using safe placeholders. Do not load secrets into tests, logs, prompts, or subprocesses. Do not grant the coding workspace secret access to unblock a task.
+3. **Backend only for this stage.** Python and Rust are the backend stacks; no frontend implementation, model training, real evidence ingest, deployment, or connector setup is implied by this scaffold. Do not implement a phase or engine until its scope is explicitly authorized.
+4. **One rank, one owning entry point.** Follow [engine ownership](docs/engineering/ENGINE-LAYOUT.md) and the rank registry. A rank's entry point must contain only its own engine logic. Complex private helpers may live under that rank, not another rank. Exchange typed inputs/outputs through shared contracts and orchestration; no direct cross-rank imports, UI imports, or duplicate Python/Rust engines. Any Rust acceleration must have a documented narrow interface and one canonical owner.
+5. **Prove work with tests.** Start with synthetic fixtures and a failing regression where practical. Run focused tests and relevant wider checks. Record the exact commands, results and limits; never report an unrun test, model-quality improvement, evidentiary conclusion or completed phase as verified. Training/fine-tuning requires separate approval, authorized datasets, contamination controls, and a frozen holdout.
+
+Read the existing design constraints below as requirements, not current implementation. If any legacy document conflicts with the rules above, stop and ask rather than widening scope.
+
+---
+
+## Existing subsystem design and ownership notes
 
 ## 1. Subsystem Architecture & Engine Ownership
 
