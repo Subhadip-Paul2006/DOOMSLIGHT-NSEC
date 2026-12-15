@@ -9,6 +9,8 @@
 
 ---
 
+> **Backend and ML implementation:** [ML_PHASES.md](ML_PHASES.md) lists the prompt-by-prompt Python/Rust work, configuration, and test gates. It is a plan, not implementation evidence.
+
 ## Table of Contents
 
 - [1. Roadmap Architecture & Phase Progression](#1-roadmap-architecture--phase-progression)
