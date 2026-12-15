@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Verified Datasets for Multimodal Misinformation &amp; Deepfake Detection (PS-04 + PS-05)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Deep Research · answer-first compact hero · 6-pillar order · Space Grotesk + IBM Plex Sans + IBM Plex Mono · crisp white + cobalt/teal · 0px radius · emphasis metric 30 datasets · signature element 3-stage training flow · horizontal bar + 3-box SVG flow */
+
+:root {
+  --pad-x: clamp(24px, 10.4vw, 112px);
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #2D3748;
+  --mute: #4B5563;
+  --hair: #D8E0EA;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+  --band-bg: #F3F6FA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  max-width: 34ch;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+code, .mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.84rem;
+}
+
+/* Hero Split: Answer-first left, single emphasis numeral right */
+.hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-main {
+  grid-column: 1 / 9;
+}
+
+.deck {
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 16px 0 0;
+  max-width: 62ch;
+}
+
+.hero-metric {
+  grid-column: 9 / 13;
+  text-align: right;
+  padding-left: 16px;
+}
+
+.big-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3.4rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+}
+
+.big-cap {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+/* Sections */
+.sec-s {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+}
+
+.sec-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.split-left {
+  grid-column: 1 / 5;
+}
+
+.split-right {
+  grid-column: 5 / 13;
+}
+
+/* Open Multi-Column Strip (0 cards) */
+.strip-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-item {
+  border-top: 3px solid var(--accent);
+  padding-top: 12px;
+}
+
+.strip-item.teal {
+  border-top-color: var(--accent-2);
+}
+
+.strip-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.strip-desc {
+  font-size: 0.92rem;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Figures & Charts */
+figure {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+  max-width: 58ch;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+/* Interactive pure-CSS hover on SVG bars */
+.bar-row {
+  transition: opacity 0.15s ease;
+}
+
+svg:hover .bar-row {
+  opacity: 0.55;
+}
+
+svg .bar-row:hover {
+  opacity: 1;
+}
+
+/* Open Tables (max 3) */
+.table-wrap {
+  overflow: visible;
+  margin-top: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 10px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody tr:last-child td {
+  border-bottom: 1px solid var(--ink);
+}
+
+.ds-name {
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+
+.ds-venue {
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+.num-col {
+  white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.rank-col {
+  white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.84rem;
+}
+
+/* Pull Quote */
+blockquote {
+  margin: 0;
+  padding: 6px 0 6px 24px;
+  border-left: 4px solid var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.quote-attr {
+  margin-top: 10px;
+  padding-left: 28px;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+/* Full-Bleed Band (max 1) */
+.full-band {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 52px var(--pad-x);
+  background: var(--band-bg);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin-top: 68px;
+}
+
+.pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.pitch-col {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+
+.pitch-col ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink2);
+  font-size: 0.94rem;
+}
+
+.pitch-col li {
+  margin-bottom: 8px;
+}
+
+/* Sources List */
+.sources-list {
+  columns: 2;
+  column-gap: 36px;
+  padding-left: 22px;
+  margin: 14px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.sources-list li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+
+@media screen and (max-width: 960px) {
+  .hero-main, .hero-metric, .split-left, .split-right {
+    grid-column: 1 / -1;
+  }
+  .hero-metric {
+    text-align: left;
+    padding-left: 0;
+    margin-top: 20px;
+  }
+  .strip-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pitch-grid {
+    grid-template-columns: 1fr;
+  }
+  .sources-list {
+    columns: 1;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .strip-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .strip-4, .pitch-grid { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="hero-main">
+      <h1>30 Verified Datasets for Multimodal Misinformation &amp; Deepfake Detection</h1>
+      <p class="deck">A pitch-ready dataset blueprint for the PS-04 + PS-05 Multimodal Misinformation and Deepfake Detection System, prioritizing Out-of-Context (OOC) repurposing, Indian multilingual fact-checking (Hindi, Bengali, Indian English), adversarial AI-text forensics, and courtroom-grade audio-visual tamper detection—verified as of December 2026.</p>
+    </div>
+    <div class="hero-metric">
+      <div class="big-num">30</div>
+      <div class="big-cap">Downloadable benchmark datasets mapped across all 24 architecture ranks</div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <div class="sec-split">
+      <div class="split-left">
+        <h2>Why Misinformation Datasets Matter More Than Deepfakes Alone</h2>
+      </div>
+      <div class="split-right measure">
+        <p>Most hackathon deepfake models train exclusively on facial-swap benchmarks like FaceForensics++ and fail immediately on real-world Indian viral hoaxes. In field cyber-cell cases, the majority of viral disinformation is <strong>Out-of-Context (OOC) cheapfake repurposing</strong>—authentic, unedited footage paired with a fabricated Hindi, Bengali, or English caption—or <strong>hybrid AI-generated text</strong> wrapped around real news imagery.</p>
+        <p>To defend your architecture before technical judges and investors, your training corpus must split cleanly across our <strong>Dual-Axis Verdict (Rank 24)</strong>: 16 datasets directly anchor <strong>Contextual Veracity, OOC Alignment, and Indian Multilingual Misinformation</strong>, while 14 datasets anchor <strong>Media Authenticity</strong> across AI text, diffusion images, facial video swaps, partial audio spoofs, 50 Hz ENF grids, tampered documents, WhatsApp recompression lineage, and steganalysis.</p>
+      </div>
+    </div>
+
+    <div class="strip-4">
+      <div class="strip-item">
+        <div class="strip-val">16 Corpora</div>
+        <p class="strip-desc">Multimodal OOC, Indian Hindi/Bengali fact-checking, and social propagation graphs (Ranks 22–24)</p>
+      </div>
+      <div class="strip-item teal">
+        <div class="strip-val">12.4M+ Texts</div>
+        <p class="strip-desc">RAID + M4GT-Bench + MGTPD-Public covering 23 languages and 12 adversarial text attacks</p>
+      </div>
+      <div class="strip-item">
+        <div class="strip-val">1.5M+ Visuals</div>
+        <p class="strip-desc">GenImage, GenImage++ (FLUX.1/SD3), DeepFakeNews, FaceForensics++, and Celeb-DF v2</p>
+      </div>
+      <div class="strip-item teal">
+        <div class="strip-val">152+ GB Audio</div>
+        <p class="strip-desc">ASVspoof 5, PartialSpoof, FakeAVCeleb lip-sync, and ENF-WHU 50 Hz power-grid references</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">Misinformation, OOC, and Indian multilingual corpora make up 53% of the 30-dataset training stack</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="Horizontal bar chart of 30 verified datasets across 6 forensic pillars">
+        <line x1="255" y1="30" x2="255" y2="335" stroke="#111827" stroke-width="1.5"/>
+        <line x1="365" y1="30" x2="365" y2="335" stroke="#D8E0EA" stroke-width="1"/>
+        <line x1="475" y1="30" x2="475" y2="335" stroke="#D8E0EA" stroke-width="1"/>
+        <line x1="585" y1="30" x2="585" y2="335" stroke="#D8E0EA" stroke-width="1"/>
+
+        <text x="255" y="356" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">0</text>
+        <text x="365" y="356" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">4</text>
+        <text x="475" y="356" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">8</text>
+        <text x="585" y="356" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">12</text>
+        <text x="420" y="380" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B5563">Number of verified downloadable datasets</text>
+
+        <g class="bar-row">
+          <title>Multimodal Misinformation &amp; OOC (Ranks 23–24): 11 datasets</title>
+          <text x="243" y="64" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Multimodal Misinfo &amp; OOC</text>
+          <rect x="255" y="44" width="302.5" height="30" fill="#1D4ED8"/>
+          <text x="567" y="64" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">11 (37%)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Indian &amp; South Asian Fact-Checking (Ranks 22–24): 5 datasets</title>
+          <text x="243" y="114" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Indian &amp; Regional Misinfo</text>
+          <rect x="255" y="94" width="137.5" height="30" fill="#1D4ED8"/>
+          <text x="402" y="114" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">5 (17%)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Visual Deepfake, Diffusion &amp; Localization (Ranks 02, 03, 11): 4 datasets</title>
+          <text x="243" y="164" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#2D3748">Visual Deepfake &amp; Diffusion</text>
+          <rect x="255" y="144" width="110" height="30" fill="#0F766E"/>
+          <text x="375" y="164" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59">4 (13%)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Audio Spoof, Lip-Sync &amp; ENF Grid (Ranks 05, 06): 4 datasets</title>
+          <text x="243" y="214" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#2D3748">Audio, Lip-Sync &amp; ENF</text>
+          <rect x="255" y="194" width="110" height="30" fill="#0F766E"/>
+          <text x="375" y="214" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59">4 (13%)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>AI-Generated &amp; Adversarial Text Forensics (Rank 22): 3 datasets</title>
+          <text x="243" y="264" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#2D3748">AI-Text &amp; Adversarial NLP</text>
+          <rect x="255" y="244" width="82.5" height="30" fill="#0F766E"/>
+          <text x="347" y="264" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59">3 (10%)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Document Tamper, WhatsApp Lineage &amp; Steganalysis (Ranks 01, 07, 16, 19): 3 datasets</title>
+          <text x="243" y="314" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#2D3748">Doc, Lineage &amp; Steganalysis</text>
+          <rect x="255" y="294" width="82.5" height="30" fill="#0F766E"/>
+          <text x="347" y="314" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59">3 (10%)</text>
+        </g>
+      </svg>
+      <figcaption>Cobalt bars denote Priority 1 &amp; 2 misinformation and Indian regional corpora (16 datasets, 53.3%); teal bars denote media-authenticity forensic corpora (14 datasets, 46.7%). Total = 30 verified downloadable repositories.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <h2>Priority 1 &amp; 2: Multimodal Misinformation, OOC &amp; Indian Regional Datasets</h2>
+    <p class="measure">These 16 corpora directly train and benchmark <strong>Rank 23 (ClaimLock-OOC)</strong> and <strong>Rank 24 (MisinfoGraph-Verdict)</strong>. For an Indian pitch deck, highlight <strong>MMFakeBench</strong> (ICLR 2025) and <strong>DGM4</strong> for mixed-source multimodal grounding, <strong>MuMiN</strong> for multilingual social propagation graphs, and the five Indian/South Asian corpora—especially <strong>Sifting Truth From Spectacle!</strong> (Hindi multimodal, 2026), <strong>IFND</strong> (India fact-check news), and <strong>BTMD</strong> (Bengali trimodal text+image+video).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset &amp; Venue</th>
+            <th>Scale &amp; Modalities</th>
+            <th>Why It Powers PS-04 + PS-05</th>
+            <th>Target Ranks</th>
+            <th>Official Download Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ds-name">MMFakeBench</span><span class="ds-venue">ICLR 2025 · CC-BY 4.0</span></td>
+            <td class="num-col">Mixed-source<br>Image + Text</td>
+            <td>Separates textual veracity distortion, visual veracity distortion, and cross-modal consistency distortion—matching our 2D Dual-Axis Verdict.</td>
+            <td class="rank-col">Rank 23, 24</td>
+            <td><div class="link-list"><a href="https://github.com/liuxuannan/MMFakeBench" target="_blank" rel="noopener noreferrer">GitHub Repo &amp; HF Guide</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">DGM4</span><span class="ds-venue">CVPR 2023 / TPAMI 2024</span></td>
+            <td class="num-col">Image + Text<br>Grounded Masks</td>
+            <td>Jointly detects and grounds face-swap, face-attribute edit, text-swap, and text-attribute manipulation in news articles.</td>
+            <td class="rank-col">Rank 02, 23</td>
+            <td><div class="link-list"><a href="https://github.com/rshaojimmy/multimodal-deepfake" target="_blank" rel="noopener noreferrer">GitHub (MultiModal-DeepFake)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">NewsCLIPpings</span><span class="ds-venue">EMNLP 2021 · Apache-2.0</span></td>
+            <td class="num-col">VisualNews<br>OOC Pairs + Emb.</td>
+            <td>Hard out-of-context image-caption mismatches built with CLIP/SBERT/Places365/FaceNet embeddings for zero-shot OOC training.</td>
+            <td class="rank-col">Rank 23</td>
+            <td><div class="link-list"><a href="https://github.com/g-luo/news_clippings" target="_blank" rel="noopener noreferrer">GitHub Repo</a><a href="https://huggingface.co/g-luo/news-clippings" target="_blank" rel="noopener noreferrer">Hugging Face Assets</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">COSMOS</span><span class="ds-venue">AAAI 2023 · Request Form</span></td>
+            <td class="num-col">201.7K Images<br>400K+ Captions</td>
+            <td>160K train / 40K val / 1.7K labeled OOC test news pairs with Mask-RCNN object bounding boxes and spaCy NER entity maps.</td>
+            <td class="rank-col">Rank 23</td>
+            <td><div class="link-list"><a href="https://github.com/shivangi-aneja/COSMOS" target="_blank" rel="noopener noreferrer">GitHub &amp; Access Form</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">VERITE</span><span class="ds-venue">IJMIR 2024 · EU vera.ai</span></td>
+            <td class="num-col">Real-world OOC<br>65.3 MB (HF)</td>
+            <td>Explicitly eliminates unimodal text/image bias from real fact-checked claims; includes precomputed CLIP ViT-L/14 features.</td>
+            <td class="rank-col">Rank 18, 23</td>
+            <td><div class="link-list"><a href="https://github.com/stevejpapad/image-text-verification" target="_blank" rel="noopener noreferrer">GitHub Repo</a><a href="https://huggingface.co/datasets/stefpapad/VERITE" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://zenodo.org/records/10474450" target="_blank" rel="noopener noreferrer">Zenodo Archive</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">COVE / 5Pils-OOC</span><span class="ds-venue">NAACL 2025 · CC-BY-SA 4.0</span></td>
+            <td class="num-col">624 Paired<br>OOC + True Ctx</td>
+            <td>Evaluates both true original context recovery and caption veracity prediction—directly inspiring ClaimLock-OOC evidence locks.</td>
+            <td class="rank-col">Rank 23</td>
+            <td><div class="link-list"><a href="https://github.com/UKPLab/naacl2025-cove" target="_blank" rel="noopener noreferrer">GitHub (UKPLab)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">Fakeddit v2.0</span><span class="ds-venue">LREC 2020 · Open Research</span></td>
+            <td class="num-col">1M+ Posts<br>Text+Img+Meta</td>
+            <td>6-way fine-grained labels (True, Satire, False Connection, Imposter, Manipulated, Misleading) with user comment threads.</td>
+            <td class="rank-col">Rank 23, 24</td>
+            <td><div class="link-list"><a href="https://github.com/entitize/Fakeddit" target="_blank" rel="noopener noreferrer">GitHub Repo</a><a href="https://fakeddit.netlify.app/" target="_blank" rel="noopener noreferrer">Official Download Portal</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">DeepFakeNews</span><span class="ds-venue">Zenodo 2024 · Open</span></td>
+            <td class="num-col">509,916 Images<br>50/50 Balanced</td>
+            <td>Enhances Fakeddit with 254,958 synthetic news images from Stable Diffusion 2, Dreamlike, and GLIDE while retaining 6-way fake news labels.</td>
+            <td class="rank-col">Rank 02, 24</td>
+            <td><div class="link-list"><a href="https://resodate.org/resources/aHR0cHM6Ly96ZW5vZG8ub3JnL3JlY29yZHMvMTExODY1ODQ=" target="_blank" rel="noopener noreferrer">Zenodo / Resodate Record</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">MuMiN</span><span class="ds-venue">ACM SIGIR 2022 · Open</span></td>
+            <td class="num-col">41 Languages<br>Graph+Img+Text</td>
+            <td>Large-scale multilingual, multimodal fact-checked social network graph connecting claims, tweets, images, and propagation edges.</td>
+            <td class="rank-col">Rank 24</td>
+            <td><div class="link-list"><a href="https://mumin-dataset.github.io/" target="_blank" rel="noopener noreferrer">MuMiN Ecosystem Portal</a><a href="https://huggingface.co/papers/2202.11684" target="_blank" rel="noopener noreferrer">HF Paper Page</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">FakeNewsNet</span><span class="ds-venue">PolitiFact + GossipCop</span></td>
+            <td class="num-col">News + Social<br>Cascade Graphs</td>
+            <td>Benchmarks news articles alongside retweet cascades and user network structure for coordinated propagation modeling.</td>
+            <td class="rank-col">Rank 24</td>
+            <td><div class="link-list"><a href="https://github.com/kaidmml/fakenewsnet" target="_blank" rel="noopener noreferrer">GitHub (KaiDMML)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">CT-FAN (CLEF CheckThat!)</span><span class="ds-venue">CLEF 2022 · Zenodo</span></td>
+            <td class="num-col">1,264 Articles<br>4-Class Labels</td>
+            <td>Models True, Partially False, False, and Other/Unproven—directly informing our abstention/unverifiable class design.</td>
+            <td class="rank-col">Rank 22, 23</td>
+            <td><div class="link-list"><a href="https://zenodo.org/records/6555293" target="_blank" rel="noopener noreferrer">Zenodo Record</a><a href="https://zenodo.org/api/records/6555293/files/FakeNews_Task3_2022.zip/content" target="_blank" rel="noopener noreferrer">Direct ZIP Download</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">Sifting Truth From Spectacle!</span><span class="ds-venue">IEEE TA 2026 · India (Hindi)</span></td>
+            <td class="num-col">6,544 Pairs<br>Hindi Text+Img</td>
+            <td>First debiased Hindi multimodal misinformation corpus (OneIndia &amp; Vishvas News) with explicit "FAKE" stamps cleaned from images.</td>
+            <td class="rank-col">Rank 18, 23</td>
+            <td><div class="link-list"><a href="https://github.com/pulkit48/Sifting-Truth-from-Spectacle-A-Multimodal-Hindi-Dataset-for-Misinformation-Detection" target="_blank" rel="noopener noreferrer">GitHub Repository</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">IFND (Indian Fake News)</span><span class="ds-venue">Complex &amp; Int. Sys. 2021</span></td>
+            <td class="num-col">India News<br>Text + Images</td>
+            <td>India-specific political and social news scraped from Indian fact-checking sites with paired True/Fake image folders.</td>
+            <td class="rank-col">Rank 22, 23</td>
+            <td><div class="link-list"><a href="https://www.kaggle.com/sonalgarg174/ifnd-dataset/metadata" target="_blank" rel="noopener noreferrer">Kaggle Dataset Page</a><a href="https://www.kaggle.com/datasets/sonalgarg174/ifnd-dataset/download?datasetVersionNumber=1" target="_blank" rel="noopener noreferrer">Direct Kaggle ZIP</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">BTMD (Bengali Trimodal)</span><span class="ds-venue">Hugging Face 2026</span></td>
+            <td class="num-col">6,058 Instances<br>Text+Img+Video</td>
+            <td>Manually annotated Bengali trimodal misinformation benchmark spanning text, images, and videos for binary and fine-grained classes.</td>
+            <td class="rank-col">Rank 23, 24</td>
+            <td><div class="link-list"><a href="https://huggingface.co/datasets/Faysal1000/BTMD" target="_blank" rel="noopener noreferrer">Hugging Face Dataset</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">MultiBanFakeDetect</span><span class="ds-venue">Elsevier IJIMDI 2025</span></td>
+            <td class="num-col">9,600 Pairs<br>Bangla Text+Img</td>
+            <td>Balanced regional text-image dataset (Misinformation, Rumor, Clickbait, Non-fake) across 12 domains including Politics, Crime, and Finance.</td>
+            <td class="rank-col">Rank 23</td>
+            <td><div class="link-list"><a href="https://data.mendeley.com/datasets/k5pbz9795f" target="_blank" rel="noopener noreferrer">Mendeley Data</a><a href="https://www.kaggle.com/datasets/mukaffimoin/multibanfakedetect-multimodal-bangla-fake-news/download?datasetVersionNumber=1" target="_blank" rel="noopener noreferrer">Direct Kaggle ZIP</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">Multi-Source Bengali Corpus</span><span class="ds-venue">Kaggle 2026 · 10 Sources</span></td>
+            <td class="num-col">94,883 Samples<br>Cleaned Bangla</td>
+            <td>Aggregates BanFakeNews-2.0, BanMANI, and 8 other corpora with documented Unicode NFC and Zero-Width Character cleaning pipelines.</td>
+            <td class="rank-col">Rank 22</td>
+            <td><div class="link-list"><a href="https://www.kaggle.com/datasets/faysalahmmed4200/multi-source-bengali-fake-news-detection-benchmark" target="_blank" rel="noopener noreferrer">Kaggle Benchmark Page</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <div class="sec-split">
+      <div class="split-left">
+        <blockquote>"Never claim you trained on 30 datasets from scratch—pitch a 3-stage curriculum: global pre-training, Indian regional fine-tuning, and Rank 18 conformal calibration."</blockquote>
+        <p class="quote-attr">Recommended investor &amp; hackathon jury defense strategy</p>
+      </div>
+      <div class="split-right measure">
+        <h2>Priority 3 &amp; 4: AI-Text Forensics &amp; Visual Deepfake Corpora</h2>
+        <p>For <strong>Rank 22 (TextAuth-India)</strong>, <strong>RAID</strong> (ACL 2024) is the single most defensible benchmark because it explicitly includes the exact adversarial evasion attacks we counter—<code>homoglyph</code>, <code>zero_width_space</code>, and <code>paraphrase</code>—while <strong>M4GT-Bench</strong> and <strong>MGTPD-Public</strong> train our mixed human+AI word-boundary localizer across 23 languages.</p>
+        <p>For <strong>Ranks 02, 03, and 11</strong>, pairing classic facial-manipulation benchmarks (<strong>FaceForensics++</strong> at C23/C40 compression and <strong>Celeb-DF v2</strong>) with modern diffusion benchmarks (<strong>GenImage</strong> and <strong>GenImage++</strong> covering FLUX.1 and Stable Diffusion 3) plus corrected <strong>CASIA v2.0</strong> pixel masks prevents the classic hackathon failure of detecting 2019 GAN swaps while missing 2025–2026 diffusion images.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset &amp; Venue</th>
+            <th>Scale &amp; Composition</th>
+            <th>Forensic Role &amp; Adversarial Coverage</th>
+            <th>Target Ranks</th>
+            <th>Official Download Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ds-name">RAID Benchmark</span><span class="ds-venue">ACL 2024 / COLING 2025</span></td>
+            <td class="num-col">10M+ Docs<br>11 LLMs · 12 Attacks</td>
+            <td>Tests AI-text detectors against Homoglyph, Zero-Width Space, Paraphrase, Synonym Swap, and Whitespace evasion attacks.</td>
+            <td class="rank-col">Rank 18, 22</td>
+            <td><div class="link-list"><a href="https://github.com/liamdugan/raid" target="_blank" rel="noopener noreferrer">GitHub (liamdugan/raid)</a><a href="https://huggingface.co/datasets/liamdugan/raid" target="_blank" rel="noopener noreferrer">HF: liamdugan/raid</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">M4GT-Bench</span><span class="ds-venue">MBZUAI · SemEval-2024</span></td>
+            <td class="num-col">Multilingual<br>3 Tasks (Mixed)</td>
+            <td>Covers multilingual binary MGT detection, generator attribution, and mixed human-machine word-boundary localization.</td>
+            <td class="rank-col">Rank 22</td>
+            <td><div class="link-list"><a href="https://github.com/mbzuai-nlp/m4gt-bench" target="_blank" rel="noopener noreferrer">GitHub (mbzuai-nlp)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">MGTPD-Public</span><span class="ds-venue">Hugging Face 2026</span></td>
+            <td class="num-col">2.4M Samples<br>23 Languages</td>
+            <td>80% mixed human+AI portion-level annotations across 23 languages—directly trains Rank 22 CUSUM hybrid span segmentation.</td>
+            <td class="rank-col">Rank 22</td>
+            <td><div class="link-list"><a href="https://huggingface.co/datasets/1024m/MGTPD-Public" target="_blank" rel="noopener noreferrer">Hugging Face Dataset</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">FaceForensics++ &amp; DFD</span><span class="ds-venue">ICCV 2019 · Request Form</span></td>
+            <td class="num-col">5K FF++ Clips<br>3K Google DFD</td>
+            <td>Deepfakes, Face2Face, FaceSwap, NeuralTextures, FaceShifter at raw/C23/C40 compression + binary forgery masks.</td>
+            <td class="rank-col">Rank 02, 04</td>
+            <td><div class="link-list"><a href="https://github.com/ondyari/faceforensics" target="_blank" rel="noopener noreferrer">GitHub &amp; Script Form</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">Celeb-DF (v2)</span><span class="ds-venue">CVPR 2020 · Request Form</span></td>
+            <td class="num-col">590 Real<br>5,639 Deepfake</td>
+            <td>High-visual-quality face swaps across diverse ages and ethnic groups with reduced blending artifacts for cross-dataset generalization.</td>
+            <td class="rank-col">Rank 02, 18</td>
+            <td><div class="link-list"><a href="https://github.com/yuezunli/celeb-deepfakeforensics" target="_blank" rel="noopener noreferrer">GitHub &amp; Access Form</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">GenImage &amp; GenImage++</span><span class="ds-venue">NeurIPS 2023 / HF 2025</span></td>
+            <td class="num-col">1M+ Pairs<br>SD3 &amp; FLUX.1</td>
+            <td>Covers 8 classic generators (Midjourney, SD1.4/1.5, ADM, GLIDE, BigGAN) plus modern DiT models (FLUX.1, SD3) in GenImage++.</td>
+            <td class="rank-col">Rank 02, 11</td>
+            <td><div class="link-list"><a href="https://github.com/GenImage-Dataset/GenImage" target="_blank" rel="noopener noreferrer">GenImage GitHub</a><a href="https://huggingface.co/datasets/Lunahera/genimagepp" target="_blank" rel="noopener noreferrer">GenImage++ (HF)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">CASIA v2.0 (Corrected GT)</span><span class="ds-venue">Repaired Pixel Masks</span></td>
+            <td class="num-col">Splice &amp; Copy-Move<br>Pixel Masks</td>
+            <td>Fixes rotation, resolution, and mask-boundary noise in classic CASIA v2.0 for Rank 03 hybrid pixel-level localization.</td>
+            <td class="rank-col">Rank 03</td>
+            <td><div class="link-list"><a href="https://github.com/SunnyHaze/CASIA2.0-Corrected-Groundtruth" target="_blank" rel="noopener noreferrer">GitHub (Corrected GT)</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Priority 5 &amp; 6: Audio, Lip-Sync, ENF, Document, Lineage &amp; Steganalysis Corpora</h2>
+    <p class="measure">These seven specialized forensic corpora differentiate PS-05 from generic AI classifiers—proving that our engines train on physical power-grid frequencies (<strong>ENF-WHU</strong>), 20 ms partial voice splices (<strong>PartialSpoof</strong>), real WhatsApp/YouTube smartphone recompression pipelines (<strong>VISION</strong>), tampered official documents (<strong>DocTamper</strong>), and hidden stego noise (<strong>ALASKA2</strong>).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset &amp; Venue</th>
+            <th>Scale &amp; Modality</th>
+            <th>Specialist Forensic Signal Trained</th>
+            <th>Target Ranks</th>
+            <th>Official Download Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ds-name">FakeAVCeleb</span><span class="ds-venue">NeurIPS Track · Request</span></td>
+            <td class="num-col">500 Real<br>19,500 Fake AV</td>
+            <td>Joint audio-video deepfakes combining FSGAN face-swap, Wav2Lip lip-sync, and voice cloning across 4 ethnic groups.</td>
+            <td class="rank-col">Rank 06</td>
+            <td><div class="link-list"><a href="https://github.com/DASH-Lab/FakeAVCeleb" target="_blank" rel="noopener noreferrer">GitHub (DASH-Lab)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">ASVspoof 5</span><span class="ds-venue">Zenodo Dec 2024 · Open</span></td>
+            <td class="num-col">142.3 GB<br>20+ Attacks</td>
+            <td>Crowdsourced speech deepfake &amp; telephony codec benchmark including 7 adversarial spoofing attacks for the first time.</td>
+            <td class="rank-col">Rank 05, 18</td>
+            <td><div class="link-list"><a href="https://zenodo.org/records/14498691" target="_blank" rel="noopener noreferrer">Zenodo DOI Archive</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">PartialSpoof (v1.0 / v1.1)</span><span class="ds-venue">NII / EURECOM · Zenodo</span></td>
+            <td class="num-col">9.9 GB<br>Segment Labels</td>
+            <td>Utterances with short spoofed speech segments spliced into bonafide audio—directly trains Rank 05 20 ms partial-spoof localization.</td>
+            <td class="rank-col">Rank 05</td>
+            <td><div class="link-list"><a href="https://zenodo.org/records/4817532" target="_blank" rel="noopener noreferrer">Zenodo v1.0</a><a href="https://zenodo.org/record/5112031" target="_blank" rel="noopener noreferrer">Zenodo v1.1 Labels</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">ENF-WHU-Dataset</span><span class="ds-venue">Wuhan Univ. · GitHub</span></td>
+            <td class="num-col">130 Audio +<br>24h Grid Ref</td>
+            <td>Real-world 50 Hz Electric Network Frequency recordings + noise-free mains references matching India's 50 Hz AC grid physics.</td>
+            <td class="rank-col">Rank 05, 09</td>
+            <td><div class="link-list"><a href="https://github.com/ghua-ac/ENF-WHU-Dataset" target="_blank" rel="noopener noreferrer">GitHub (ghua-ac)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">DocTamper</span><span class="ds-venue">CVPR 2023 · Open</span></td>
+            <td class="num-col">Document Images<br>Text Tampering</td>
+            <td>Tampered text regions in scanned/photographed documents with realistic JPEG recompression—directly trains Rank 16 DocForensics.</td>
+            <td class="rank-col">Rank 16</td>
+            <td><div class="link-list"><a href="https://github.com/qcf-568/DocTamper" target="_blank" rel="noopener noreferrer">GitHub (qcf-568)</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">VISION Dataset</span><span class="ds-venue">Univ. Florence · CC-BY 4.0</span></td>
+            <td class="num-col">35 Devices<br>WA / YT / FB</td>
+            <td>Native + WhatsApp, YouTube, and Facebook recompressed photos &amp; videos (incl. Xiaomi Redmi Note 3, OnePlus, Samsung, Apple).</td>
+            <td class="rank-col">Rank 01, 07, 11</td>
+            <td><div class="link-list"><a href="https://lesc.dinfo.unifi.it/VISION" target="_blank" rel="noopener noreferrer">Official LESC Portal</a><a href="https://huggingface.co/datasets/DVijayan/vilhyra-vision-dataset" target="_blank" rel="noopener noreferrer">HF Mirror</a></div></td>
+          </tr>
+          <tr>
+            <td><span class="ds-name">ALASKA2 Steganalysis</span><span class="ds-venue">IEEE WIFS · Kaggle</span></td>
+            <td class="num-col">300K Images<br>50 Cameras</td>
+            <td>75K image series × 4 (Cover + UERD, JUNIWARD, JMiPOD) across 50 camera pipelines—trains Rank 19 SRM/SRNet steganalysis.</td>
+            <td class="rank-col">Rank 19</td>
+            <td><div class="link-list"><a href="https://www.kaggle.com/competitions/alaska2-image-steganalysis/data" target="_blank" rel="noopener noreferrer">Kaggle Competition Data</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <div class="fig-title">A three-stage curriculum fuses global scale with Indian-language and WhatsApp-compression robustness</div>
+      <svg viewBox="0 0 700 220" width="100%" role="img" aria-label="Three-stage ML training and calibration pipeline diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+          </marker>
+        </defs>
+
+        <g>
+          <title>Stage 1: Global Multimodal &amp; Forensic Pre-Training</title>
+          <rect x="12" y="26" width="204" height="148" fill="#F3F6FA" stroke="#1D4ED8" stroke-width="2"/>
+          <text x="26" y="54" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A">1. Global Foundation</text>
+          <text x="26" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• MMFakeBench, DGM4</text>
+          <text x="26" y="99" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• NewsCLIPpings, COSMOS</text>
+          <text x="26" y="119" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• RAID, M4GT, GenImage++</text>
+          <text x="26" y="139" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• FF++, ASVspoof 5, ALASKA2</text>
+          <text x="26" y="162" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4B5563">Learns universal artifacts</text>
+        </g>
+
+        <line x1="218" y1="100" x2="246" y2="100" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+        <g>
+          <title>Stage 2: Indian Regional &amp; WhatsApp-Hop Adaptation</title>
+          <rect x="250" y="26" width="204" height="148" fill="#F3F6FA" stroke="#0F766E" stroke-width="2"/>
+          <text x="264" y="54" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#115E59">2. India &amp; Hop Adaptation</text>
+          <text x="264" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• Hindi Multimodal (2026)</text>
+          <text x="264" y="99" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• IFND, BTMD, MultiBanFake</text>
+          <text x="264" y="119" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• VISION (WhatsApp / YT)</text>
+          <text x="264" y="139" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• ENF-WHU 50 Hz, DocTamper</text>
+          <text x="264" y="162" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4B5563">Domain-hardened for India</text>
+        </g>
+
+        <line x1="456" y1="100" x2="484" y2="100" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+        <g>
+          <title>Stage 3: Rank 18 Conformal Calibration &amp; Bias Audit</title>
+          <rect x="488" y="26" width="200" height="148" fill="#F3F6FA" stroke="#111827" stroke-width="2"/>
+          <text x="502" y="54" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111827">3. Conformal Calibration</text>
+          <text x="502" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• VERITE unimodal debias</text>
+          <text x="502" y="99" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• ESL Indian-English FPR ≤1%</text>
+          <text x="502" y="119" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• Multi-hop WA degradation</text>
+          <text x="502" y="139" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#2D3748">• MuMiN CIB graph stress</text>
+          <text x="502" y="162" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4B5563">Rank 18 release gate</text>
+        </g>
+
+        <text x="350" y="204" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#4B5563">All weights exported as attested ONNX / safetensors into Rank 15 Air-Gap Registry</text>
+      </svg>
+      <figcaption>Three-stage training and calibration curriculum linking global scale, Indian regional nuance, and courtroom-safe abstention thresholds.</figcaption>
+    </figure>
+  </section>
+
+  <section class="full-band">
+    <h2>Pitch-Deck Ready: How to Present This Dataset Strategy in 1 Slide</h2>
+    <p class="measure">Judges and cyber-cell buyers immediately spot teams that list generic Kaggle CSVs. Structure your <strong>"Training Data &amp; Benchmark Moat"</strong> slide around these three crisp pillars so your data story looks like an institutional forensic lab rather than a student prototype.</p>
+    <div class="pitch-grid">
+      <div class="pitch-col">
+        <h3>1. Lead With Misinformation &amp; OOC</h3>
+        <ul>
+          <li>Cite <strong>MMFakeBench (ICLR 2025)</strong>, <strong>NewsCLIPpings</strong>, and <strong>VERITE</strong> to prove your model catches <em>authentic photos with fabricated captions</em>, not just face swaps.</li>
+          <li>Cite <strong>MuMiN (41 languages)</strong> and <strong>FakeNewsNet</strong> as the graph inspiration for offline WhatsApp/Telegram campaign lineage (Rank 24).</li>
+        </ul>
+      </div>
+      <div class="pitch-col">
+        <h3>2. Highlight the India-First Moat</h3>
+        <ul>
+          <li>Call out <strong>Sifting Truth From Spectacle! (6,544 debiased Hindi pairs, 2026)</strong>, <strong>IFND</strong>, <strong>BTMD (Bengali trimodal)</strong>, and <strong>MultiBanFakeDetect</strong>—most Western detectors have zero Indic multimodal training.</li>
+          <li>Highlight <strong>VISION (WhatsApp/YouTube recompression)</strong> and <strong>ENF-WHU (50 Hz grid)</strong> to show real-world Indian field readiness.</li>
+        </ul>
+      </div>
+      <div class="pitch-col">
+        <h3>3. Prove Adversarial &amp; Legal Rigor</h3>
+        <ul>
+          <li>Cite <strong>RAID (10M+ texts, 12 attacks)</strong> and <strong>ASVspoof 5 (7 adversarial audio attacks)</strong> to prove resilience against homoglyphs, zero-width characters, paraphrasing, and voice cloning.</li>
+          <li>Note transparently that <strong>FaceForensics++</strong>, <strong>Celeb-DF v2</strong>, <strong>COSMOS</strong>, and <strong>FakeAVCeleb</strong> are academic-request corpora used for pre-training/benchmarking, while commercial deployments ship air-gapped <code>ONNX</code> weights.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://github.com/liuxuannan/MMFakeBench" target="_blank" rel="noopener noreferrer">MMFakeBench (ICLR 2025) — GitHub</a></li>
+      <li><a href="https://github.com/rshaojimmy/multimodal-deepfake" target="_blank" rel="noopener noreferrer">DGM4 (CVPR 2023 / TPAMI 2024) — GitHub</a></li>
+      <li><a href="https://github.com/g-luo/news_clippings" target="_blank" rel="noopener noreferrer">NewsCLIPpings (EMNLP 2021) — GitHub</a></li>
+      <li><a href="https://huggingface.co/g-luo/news-clippings" target="_blank" rel="noopener noreferrer">NewsCLIPpings Assets — Hugging Face</a></li>
+      <li><a href="https://github.com/shivangi-aneja/COSMOS" target="_blank" rel="noopener noreferrer">COSMOS (AAAI 2023) — GitHub</a></li>
+      <li><a href="https://github.com/stevejpapad/image-text-verification" target="_blank" rel="noopener noreferrer">VERITE Benchmark — GitHub</a></li>
+      <li><a href="https://huggingface.co/datasets/stefpapad/VERITE" target="_blank" rel="noopener noreferrer">VERITE Raw Images — Hugging Face</a></li>
+      <li><a href="https://zenodo.org/records/10474450" target="_blank" rel="noopener noreferrer">VERITE Benchmark — Zenodo</a></li>
+      <li><a href="https://github.com/UKPLab/naacl2025-cove" target="_blank" rel="noopener noreferrer">COVE / 5Pils-OOC (NAACL 2025) — GitHub</a></li>
+      <li><a href="https://github.com/entitize/Fakeddit" target="_blank" rel="noopener noreferrer">r/Fakeddit v2.0 — GitHub</a></li>
+      <li><a href="https://fakeddit.netlify.app/" target="_blank" rel="noopener noreferrer">Fakeddit Official Download Portal</a></li>
+      <li><a href="https://resodate.org/resources/aHR0cHM6Ly96ZW5vZG8ub3JnL3JlY29yZHMvMTExODY1ODQ=" target="_blank" rel="noopener noreferrer">DeepFakeNews (509K Images) — Zenodo / Resodate</a></li>
+      <li><a href="https://mumin-dataset.github.io/" target="_blank" rel="noopener noreferrer">MuMiN Multilingual Misinformation Graph — Portal</a></li>
+      <li><a href="https://github.com/kaidmml/fakenewsnet" target="_blank" rel="noopener noreferrer">FakeNewsNet (PolitiFact + GossipCop) — GitHub</a></li>
+      <li><a href="https://zenodo.org/records/6555293" target="_blank" rel="noopener noreferrer">CT-FAN (CLEF CheckThat! 2022) — Zenodo</a></li>
+      <li><a href="https://github.com/pulkit48/Sifting-Truth-from-Spectacle-A-Multimodal-Hindi-Dataset-for-Misinformation-Detection" target="_blank" rel="noopener noreferrer">Sifting Truth From Spectacle! (Hindi Multimodal 2026) — GitHub</a></li>
+      <li><a href="https://www.kaggle.com/sonalgarg174/ifnd-dataset/metadata" target="_blank" rel="noopener noreferrer">IFND (Indian Fake News Dataset) — Kaggle</a></li>
+      <li><a href="https://huggingface.co/datasets/Faysal1000/BTMD" target="_blank" rel="noopener noreferrer">BTMD (Bengali Trimodal Misinformation) — Hugging Face</a></li>
+      <li><a href="https://data.mendeley.com/datasets/k5pbz9795f" target="_blank" rel="noopener noreferrer">MultiBanFakeDetect — Mendeley Data</a></li>
+      <li><a href="https://www.kaggle.com/datasets/faysalahmmed4200/multi-source-bengali-fake-news-detection-benchmark" target="_blank" rel="noopener noreferrer">Multi-Source Bengali Fake News Benchmark — Kaggle</a></li>
+      <li><a href="https://github.com/liamdugan/raid" target="_blank" rel="noopener noreferrer">RAID Benchmark (ACL 2024) — GitHub</a></li>
+      <li><a href="https://github.com/mbzuai-nlp/m4gt-bench" target="_blank" rel="noopener noreferrer">M4GT-Bench — GitHub</a></li>
+      <li><a href="https://huggingface.co/datasets/1024m/MGTPD-Public" target="_blank" rel="noopener noreferrer">MGTPD-Public (23 Languages) — Hugging Face</a></li>
+      <li><a href="https://github.com/ondyari/faceforensics" target="_blank" rel="noopener noreferrer">FaceForensics++ &amp; Google DFD — GitHub</a></li>
+      <li><a href="https://github.com/yuezunli/celeb-deepfakeforensics" target="_blank" rel="noopener noreferrer">Celeb-DF (v2) — GitHub</a></li>
+      <li><a href="https://github.com/GenImage-Dataset/GenImage" target="_blank" rel="noopener noreferrer">GenImage (1M+ Diffusion/GAN) — GitHub</a></li>
+      <li><a href="https://huggingface.co/datasets/Lunahera/genimagepp" target="_blank" rel="noopener noreferrer">GenImage++ (FLUX.1 &amp; SD3) — Hugging Face</a></li>
+      <li><a href="https://github.com/SunnyHaze/CASIA2.0-Corrected-Groundtruth" target="_blank" rel="noopener noreferrer">CASIA v2.0 Corrected Groundtruth — GitHub</a></li>
+      <li><a href="https://github.com/DASH-Lab/FakeAVCeleb" target="_blank" rel="noopener noreferrer">FakeAVCeleb (Audio-Video Deepfake) — GitHub</a></li>
+      <li><a href="https://zenodo.org/records/14498691" target="_blank" rel="noopener noreferrer">ASVspoof 5 (Dec 2024) — Zenodo</a></li>
+      <li><a href="https://zenodo.org/records/4817532" target="_blank" rel="noopener noreferrer">PartialSpoof Database — Zenodo</a></li>
+      <li><a href="https://github.com/ghua-ac/ENF-WHU-Dataset" target="_blank" rel="noopener noreferrer">ENF-WHU 50 Hz Audio Forensics — GitHub</a></li>
+      <li><a href="https://github.com/qcf-568/DocTamper" target="_blank" rel="noopener noreferrer">DocTamper (CVPR 2023) — GitHub</a></li>
+      <li><a href="https://lesc.dinfo.unifi.it/VISION" target="_blank" rel="noopener noreferrer">VISION Camera &amp; WhatsApp/YouTube Lineage — Univ. of Florence</a></li>
+      <li><a href="https://www.kaggle.com/competitions/alaska2-image-steganalysis/data" target="_blank" rel="noopener noreferrer">ALASKA2 Image Steganalysis — Kaggle</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

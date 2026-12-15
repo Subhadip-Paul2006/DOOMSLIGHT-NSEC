@@ -1,0 +1,27 @@
+# Python virtual environment — never track venv
+.venv/
+
+# Environment secrets — never commit
+.env
+
+# Build artifacts
+ps05_forensics.egg-info/
+*.egg-info/
+build/
+dist/
+*.egg*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Graphify output — never track
+graphify-out/
